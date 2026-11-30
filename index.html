@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARGUS-BORDER | AI Video Analytics Platform for CCTV</title>
+  <meta name="description" content="AI-Based Intelligent Video Analytics Platform for Borders Using Existing CCTV Infrastructure - Tactical Command & Security Operations Center">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js for high-fidelity tactical analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="soc-dark">
+  <!-- App Shell -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <div class="logo-radar">
+            <span class="radar-sweep"></span>
+            <span class="radar-dot"></span>
+          </div>
+          <div class="logo-text">
+            <span class="brand-title">ARGUS-BORDER</span>
+            <span class="brand-tag">AI CCTV ANALYTICS</span>
+          </div>
+        </div>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-system-badge">
+        <div class="defcon-pill defcon-3">
+          <span class="status-indicator-dot pulse"></span>
+          <span class="defcon-text">SEC-LEVEL: DEFCON 3</span>
+        </div>
+        <div class="edge-status">
+          <span>EDGE AI CLUSTER:</span>
+          <span class="text-neon-green">ONLINE (14ms)</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-label">MONITORING & OPS</div>
+        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#live-monitoring" class="nav-link" data-page="live-monitoring">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <span class="nav-label">Live Monitoring</span>
+          <span class="nav-badge pulse-badge" id="liveFeedsCountBadge">6 LIVE</span>
+        </a>
+        <a href="#ai-detection" class="nav-link" data-page="ai-detection">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label">AI Detection</span>
+        </a>
+        <a href="#alerts" class="nav-link" data-page="alerts">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="nav-label">Alerts</span>
+          <span class="nav-badge alert-count-badge" id="activeAlertsNavBadge">7</span>
+        </a>
+
+        <div class="nav-section-label">INTELLIGENCE & ASSETS</div>
+        <a href="#analytics" class="nav-link" data-page="analytics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-label">Analytics</span>
+        </a>
+        <a href="#incidents" class="nav-link" data-page="incidents">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span class="nav-label">Incidents</span>
+        </a>
+        <a href="#reports" class="nav-link" data-page="reports">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-label">Reports</span>
+        </a>
+        <a href="#camera-management" class="nav-link" data-page="camera-management">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="nav-label">Camera Management</span>
+        </a>
+        <a href="#settings" class="nav-link" data-page="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">SOC</div>
+          <div class="user-details">
+            <span class="user-name">Maj. V. Sharma</span>
+            <span class="user-role">Tactical Supervisor</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Top Tactical Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumbs">
+            <span class="breadcrumb-root">ARGUS SOC</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="currentPageTitle">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="sector-status-ticker">
+            <span class="ticker-label">ACTIVE SECTOR:</span>
+            <span class="ticker-val">NORTHERN RIDGE BORDER (ZONE-4)</span>
+            <span class="ticker-sep">|</span>
+            <span class="ticker-label">RTSP STREAMS:</span>
+            <span class="ticker-val text-neon-green">45/48 ACTIVE</span>
+            <span class="ticker-sep">|</span>
+            <span class="ticker-label">AI PIPELINE:</span>
+            <span class="ticker-val text-neon-cyan">YOLOv8-BorderNet v3.4</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Simulation Demo Controls (Crucial for Hackathon Presentations!) -->
+          <div class="sim-control-box" title="Simulates real-time AI detections on border cameras">
+            <span class="sim-label">LIVE DEMO SIMULATOR:</span>
+            <button class="btn btn-sm btn-sim" id="toggleSimBtn">
+              <span class="sim-indicator pulse"></span>
+              <span id="simBtnText">SIMULATING</span>
+            </button>
+          </div>
+
+          <!-- Audio Alert Toggle -->
+          <button class="icon-btn" id="audioToggleBtn" title="Toggle Tactical Alert Sound (Radar Ping)">
+            <svg id="audioIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+
+          <!-- System Time (Real-time clock) -->
+          <div class="system-clock">
+            <span class="clock-time" id="clockTime">00:00:00</span>
+            <span class="clock-tz">IST (UTC+5:30)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Container -->
+      <main class="page-container" id="pageContainer">
+        
+        <!-- ============================================== -->
+        <!-- 1. DASHBOARD PAGE                             -->
+        <!-- ============================================== -->
+        <section class="page-view active" id="view-dashboard" data-page-view="dashboard">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Border Security Command Overview</h1>
+              <p class="page-subheading">Autonomous video analytics and incursion detection on existing legacy CCTV cameras</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" onclick="app.switchPage('live-monitoring')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                View Live Grid
+              </button>
+              <button class="btn btn-primary" onclick="app.openAddCameraModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Connect RTSP Stream
+              </button>
+            </div>
+          </div>
+
+          <!-- Top KPI Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">TOTAL CAMERAS</span>
+                <span class="metric-icon-box cyan">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                </span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value" id="kpiTotalCameras">48</span>
+                <span class="metric-tag success">+4 Sector B Added</span>
+              </div>
+              <div class="metric-footer">Across 8 Border Sectors (Optical & FLIR)</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">ONLINE CAMERAS</span>
+                <span class="metric-icon-box green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value text-neon-green" id="kpiOnlineCameras">45</span>
+                <span class="metric-subtext">93.75% Uptime</span>
+              </div>
+              <div class="metric-footer">2 Degraded Signal, 1 Offline (CAM-S08)</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">ACTIVE ALERTS</span>
+                <span class="metric-icon-box red">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value text-neon-red" id="kpiActiveAlerts">7</span>
+                <span class="metric-tag alert-tag pulse">2 CRITICAL</span>
+              </div>
+              <div class="metric-footer">Requires Operator Dispatch / Review</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">TODAY'S DETECTED EVENTS</span>
+                <span class="metric-icon-box amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value text-neon-amber" id="kpiTodayEvents">342</span>
+                <span class="metric-tag success">98.4% AI Accuracy</span>
+              </div>
+              <div class="metric-footer">192 Filtered as Benign (Fauna / Weather)</div>
+            </div>
+          </div>
+
+          <!-- Dashboard Main Split: Analytics Chart & Live Threats -->
+          <div class="dash-grid-2col">
+            <!-- Left: Hourly Incursion Activity Chart -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">24-Hour Border Intrusion & Threat Frequency</h2>
+                  <span class="panel-subtitle">AI Event Detection count correlated across Day vs Night Infrared sensors</span>
+                </div>
+                <div class="panel-actions">
+                  <span class="badge badge-subtle">LIVE STREAM INGEST</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container" style="position: relative; height: 280px; width: 100%;">
+                  <canvas id="dashEventsTimelineChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Real-time Threat Activity Feed -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Real-Time Threat Ticker</h2>
+                  <span class="panel-subtitle">Incoming AI classifications from existing RTSP streams</span>
+                </div>
+                <span class="status-indicator-dot pulse"></span>
+              </div>
+              <div class="panel-body p-0">
+                <div class="threat-feed-list" id="dashThreatFeed">
+                  <!-- Injected via JavaScript -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Dashboard: Camera Status Quick Matrix & Recent Alerts Table -->
+          <div class="dash-grid-split">
+            <!-- Recent Alerts Table -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Recent Urgent Incursion Alerts</h2>
+                  <span class="panel-subtitle">Prioritized by AI model confidence score and geofence breach zone</span>
+                </div>
+                <a href="#alerts" class="link-btn" onclick="app.switchPage('alerts')">View All Alerts &rarr;</a>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="soc-table">
+                    <thead>
+                      <tr>
+                        <th>SEVERITY</th>
+                        <th>CAMERA / SECTOR</th>
+                        <th>EVENT TYPE</th>
+                        <th>AI CONFIDENCE</th>
+                        <th>TIMESTAMP</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashRecentAlertsTableBody">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Camera Status Overview Radar / Card -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Sector Deployment Status</h2>
+                  <span class="panel-subtitle">Hardware health of existing CCTV relays</span>
+                </div>
+                <a href="#camera-management" class="link-btn" onclick="app.switchPage('camera-management')">Manage</a>
+              </div>
+              <div class="panel-body">
+                <div class="sector-summary-grid">
+                  <div class="sector-tile">
+                    <div class="sector-tile-top">
+                      <span class="sector-name">SECTOR 1: NORTH PERIMETER</span>
+                      <span class="badge badge-success">8/8 ONLINE</span>
+                    </div>
+                    <div class="sector-health-bar"><span style="width: 100%;"></span></div>
+                    <span class="sector-meta">Low-Light Starvis 4K | Tripwire Active</span>
+                  </div>
+
+                  <div class="sector-tile">
+                    <div class="sector-tile-top">
+                      <span class="sector-name">SECTOR 2: RIVER DELTA CROSSING</span>
+                      <span class="badge badge-success">6/6 ONLINE</span>
+                    </div>
+                    <div class="sector-health-bar"><span style="width: 100%;"></span></div>
+                    <span class="sector-meta">FLIR Thermal Optics | Waterborne Detection</span>
+                  </div>
+
+                  <div class="sector-tile">
+                    <div class="sector-tile-top">
+                      <span class="sector-name">SECTOR 3: CHECKPOINT BRAVO</span>
+                      <span class="badge badge-warning">5/6 (1 DEGRADED)</span>
+                    </div>
+                    <div class="sector-health-bar"><span class="bg-amber" style="width: 83%;"></span></div>
+                    <span class="sector-meta">ANPR + Under-Vehicle Scanners</span>
+                  </div>
+
+                  <div class="sector-tile">
+                    <div class="sector-tile-top">
+                      <span class="sector-name">SECTOR 4: EAST VALLEY RIDGE</span>
+                      <span class="badge badge-danger">7/8 (1 OFFLINE)</span>
+                    </div>
+                    <div class="sector-health-bar"><span class="bg-red" style="width: 87%;"></span></div>
+                    <span class="sector-meta">Long Range PTZ 360 | Solar Relay Low</span>
+                  </div>
+                </div>
+
+                <div class="bandwidth-meter-box">
+                  <div class="bw-header">
+                    <span>AGGREGATE RTSP STREAM INGEST:</span>
+                    <span class="text-neon-cyan">184.2 Mbps / 250 Mbps (Gigabit Uplink)</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 73%;"></div>
+                  </div>
+                  <div class="bw-footer">
+                    <span>Edge Processing Latency: <strong>14.2 ms</strong></span>
+                    <span>Zero Cloud Egress Cost (Local AI Node)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. LIVE MONITORING PAGE                       -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-live-monitoring" data-page-view="live-monitoring">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Live Tactical Video Feeds</h1>
+              <p class="page-subheading">Real-time AI bounding box inferencing on existing border CCTV streams</p>
+            </div>
+            <div class="header-actions">
+              <div class="feed-filter-group">
+                <button class="filter-chip active" data-sector="all">All Sectors (6)</button>
+                <button class="filter-chip" data-sector="thermal">Thermal Feeds</button>
+                <button class="filter-chip" data-sector="fence">Perimeter Fence</button>
+                <button class="filter-chip" data-sector="optical">Optical 4K</button>
+              </div>
+              <div class="feed-layout-toggle">
+                <button class="btn btn-sm btn-secondary active" id="layoutGridBtn" title="Grid 3x2">Grid View</button>
+                <button class="btn btn-sm btn-secondary" id="toggleAllTripwiresBtn">Toggle Tripwires</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Feeds Grid -->
+          <div class="cctv-grid" id="cctvGrid">
+            <!-- 6 Interactive CCTV Cards dynamically populated with canvas simulations -->
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. AI DETECTION & TELEMETRY PAGE              -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-ai-detection" data-page-view="ai-detection">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">AI Video Analytics Engine Configuration</h1>
+              <p class="page-subheading">Edge-deployed deep neural networks analyzing live legacy CCTV RTSP streams</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="resetThresholdsBtn">Reset Thresholds</button>
+              <button class="btn btn-primary" id="saveAiConfigBtn">Apply to Edge Nodes</button>
+            </div>
+          </div>
+
+          <!-- AI Architecture Banner -->
+          <div class="ai-architecture-banner">
+            <div class="ai-banner-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/></svg>
+            </div>
+            <div class="ai-banner-content">
+              <h3>Low-Latency Edge AI Inference Pipeline (No Cloud Bandwidth Needed)</h3>
+              <p>Existing border CCTV feeds are ingested via native RTSP/ONVIF into localized ruggedized edge compute servers. Custom YOLOv8-BorderNet models detect humans, vehicles, weapon signatures, and cut-fence tampering at <strong>30 FPS per channel</strong> with DeepSORT multi-target tracking.</p>
+            </div>
+            <div class="ai-banner-stats">
+              <div class="stat-pill"><span class="lbl">AVG LATENCY</span><span class="val">13.8 ms</span></div>
+              <div class="stat-pill"><span class="lbl">EDGE FPS</span><span class="val text-neon-green">180 FPS</span></div>
+              <div class="stat-pill"><span class="lbl">VRAM USAGE</span><span class="val">5.4 / 16 GB</span></div>
+            </div>
+          </div>
+
+          <!-- Model Telemetry and Sensitivity Sliders -->
+          <div class="dash-grid-2col">
+            <!-- Active AI Models Table -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Active AI Detection Pipelines</h2>
+                  <span class="panel-subtitle">Edge models mapped to existing camera hardware</span>
+                </div>
+              </div>
+              <div class="panel-body p-0">
+                <div class="table-responsive">
+                  <table class="soc-table">
+                    <thead>
+                      <tr>
+                        <th>MODEL NAME</th>
+                        <th>TARGET CLASSES</th>
+                        <th>TARGET CAMERAS</th>
+                        <th>INFERENCE</th>
+                        <th>STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>YOLOv8-BorderNet</strong></td>
+                        <td>Human, Infiltrator, Backpack, Ladder</td>
+                        <td>Optical 4K (24 Cams)</td>
+                        <td>12.4ms</td>
+                        <td><span class="badge badge-success">ACTIVE</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Thermal-FLIR-Anom v2</strong></td>
+                        <td>Heat Signature, Camouflage Human</td>
+                        <td>FLIR Thermal (12 Cams)</td>
+                        <td>10.1ms</td>
+                        <td><span class="badge badge-success">ACTIVE</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>DeepSORT-BorderTrack</strong></td>
+                        <td>Trajectory, Loitering, Speed vector</td>
+                        <td>All Sectors</td>
+                        <td>4.2ms</td>
+                        <td><span class="badge badge-success">ACTIVE</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>FenceVibe-AcousticAI</strong></td>
+                        <td>Cut Wire, Scale Fence, Tampering</td>
+                        <td>Boundary Cams (8 Cams)</td>
+                        <td>7.8ms</td>
+                        <td><span class="badge badge-success">ACTIVE</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Vehicle-ANPR-PlateNet</strong></td>
+                        <td>Border Crossings, Unregistered Cars</td>
+                        <td>Checkpoint Cams (4 Cams)</td>
+                        <td>15.2ms</td>
+                        <td><span class="badge badge-success">ACTIVE</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sensitivity Sliders -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">AI Confidence & Sensitivity Controls</h2>
+                  <span class="panel-subtitle">Fine-tune detection thresholds to eliminate wildlife & weather false alarms</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="slider-control-group">
+                  <div class="slider-header">
+                    <label for="sliderHumanConf">Human Intrusion Confidence Threshold:</label>
+                    <span class="slider-value" id="valHumanConf">85%</span>
+                  </div>
+                  <input type="range" min="50" max="98" value="85" class="soc-slider" id="sliderHumanConf">
+                  <span class="slider-hint">Higher value prevents false positives from desert animals / shadows.</span>
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-header">
+                    <label for="sliderThermalDelta">Thermal Heat Spike Sensitivity (ΔT):</label>
+                    <span class="slider-value" id="valThermalDelta">3.5°C</span>
+                  </div>
+                  <input type="range" min="1" max="10" step="0.5" value="3.5" class="soc-slider" id="sliderThermalDelta">
+                  <span class="slider-hint">Trigger alert when target temperature differential exceeds background terrain.</span>
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-header">
+                    <label for="sliderLoiterTime">Loitering Dwell Time Trigger:</label>
+                    <span class="slider-value" id="valLoiterTime">8 Seconds</span>
+                  </div>
+                  <input type="range" min="3" max="30" value="8" class="soc-slider" id="sliderLoiterTime">
+                  <span class="slider-hint">Object remaining stationary near border fence tripwire before raising alert.</span>
+                </div>
+
+                <div class="slider-control-group">
+                  <div class="slider-header">
+                    <label for="sliderTamperSens">Fence Tampering & Vibration Sensitivity:</label>
+                    <span class="slider-value" id="valTamperSens">High (90%)</span>
+                  </div>
+                  <input type="range" min="40" max="100" value="90" class="soc-slider" id="sliderTamperSens">
+                  <span class="slider-hint">Detects physical fence cuts, ladder placing, and shaking.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. ALERTS & TRIAGE PAGE                       -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-alerts" data-page-view="alerts">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Border Security Incursion Alerts</h1>
+              <p class="page-subheading">Classified threat queue with automated severity escalation and dispatch integration</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="exportAlertsCsvBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="btn btn-primary" id="dispatchQrtBtn" onclick="app.simulateQrtDispatch()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Dispatch Patrol (QRT)
+              </button>
+            </div>
+          </div>
+
+          <!-- Alert Filter Bar -->
+          <div class="filter-bar">
+            <div class="filter-bar-left">
+              <span class="filter-label">SEVERITY:</span>
+              <button class="filter-pill active" data-severity="all">All (<span id="countAllAlerts">0</span>)</button>
+              <button class="filter-pill pill-critical" data-severity="Critical">Critical (<span id="countCriticalAlerts">0</span>)</button>
+              <button class="filter-pill pill-high" data-severity="High">High (<span id="countHighAlerts">0</span>)</button>
+              <button class="filter-pill pill-medium" data-severity="Medium">Medium (<span id="countMediumAlerts">0</span>)</button>
+              <button class="filter-pill pill-low" data-severity="Low">Low (<span id="countLowAlerts">0</span>)</button>
+            </div>
+            <div class="filter-bar-right">
+              <input type="text" id="alertSearchInput" class="search-input" placeholder="Search by camera, event or sector...">
+              <select id="alertStatusFilter" class="soc-select">
+                <option value="all">All Statuses</option>
+                <option value="New">Status: New</option>
+                <option value="Investigating">Status: Investigating</option>
+                <option value="Resolved">Status: Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Alerts Table Panel -->
+          <div class="panel">
+            <div class="panel-body p-0">
+              <div class="table-responsive">
+                <table class="soc-table">
+                  <thead>
+                    <tr>
+                      <th>SEVERITY</th>
+                      <th>CAMERA ID & SECTOR</th>
+                      <th>EVENT TYPE</th>
+                      <th>AI CONFIDENCE</th>
+                      <th>TIMESTAMP</th>
+                      <th>STATUS</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fullAlertsTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 5. ANALYTICS PAGE                             -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-analytics" data-page-view="analytics">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Intelligent Threat & Event Analytics</h1>
+              <p class="page-subheading">Data intelligence derived from AI video detection metadata across border sectors</p>
+            </div>
+            <div class="header-actions">
+              <div class="time-range-selector">
+                <button class="time-btn active" data-range="24h">Last 24 Hours</button>
+                <button class="time-btn" data-range="7d">Last 7 Days</button>
+                <button class="time-btn" data-range="30d">Last 30 Days</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistical Summary Cards -->
+          <div class="analytics-stat-row">
+            <div class="stat-card">
+              <span class="stat-card-title">TOTAL INCURSION ATTEMPTS</span>
+              <span class="stat-card-val text-neon-cyan">84</span>
+              <span class="stat-card-desc">100% Detected by AI Model</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card-title">PEAK INFILTRATION WINDOW</span>
+              <span class="stat-card-val text-neon-amber">02:00 - 04:30 AM</span>
+              <span class="stat-card-desc">Low visibility & dense fog period</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card-title">FALSE POSITIVE REDUCTION</span>
+              <span class="stat-card-val text-neon-green">-87.4%</span>
+              <span class="stat-card-desc">Compared to traditional motion sensors</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card-title">AVG PATROL RESPONSE TIME</span>
+              <span class="stat-card-val text-neon-green">3m 42s</span>
+              <span class="stat-card-desc">From AI alert to QRT unit dispatch</span>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="analytics-charts-grid">
+            <!-- Chart 1: Events Over Time -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Infiltration Events Over Time (Hourly / Daily Trend)</h2>
+                  <span class="panel-subtitle">Day Optical vs Night Thermal sensor detections</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container" style="position: relative; height: 300px; width: 100%;">
+                  <canvas id="chartEventsOverTime"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 2: Events by Category -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Detections by Threat Category</h2>
+                  <span class="panel-subtitle">Classification distribution by YOLOv8-BorderNet</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container" style="position: relative; height: 300px; width: 100%;">
+                  <canvas id="chartEventsByCategory"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 3: Events by Border Camera / Sector -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Top High-Activity Border Sectors</h2>
+                  <span class="panel-subtitle">Vulnerability hotspots requiring tactical patrol re-allocation</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container" style="position: relative; height: 300px; width: 100%;">
+                  <canvas id="chartEventsByCamera"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 4: Alert Severity Distribution -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Alert Severity Triage Breakdown</h2>
+                  <span class="panel-subtitle">Critical incursions vs perimeter warnings</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container" style="position: relative; height: 300px; width: 100%;">
+                  <canvas id="chartAlertSeverity"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 6. INCIDENTS PAGE                             -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-incidents" data-page-view="incidents">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Incident Case Management & Patrol Dispatch</h1>
+              <p class="page-subheading">Track escalated border incursion cases, response team dispatches, and forensic archives</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" onclick="app.openNewIncidentModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Log Incident Report
+              </button>
+            </div>
+          </div>
+
+          <div class="incidents-board-grid" id="incidentsBoard">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 7. REPORTS PAGE                               -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-reports" data-page-view="reports">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Border Intelligence Shift Reports</h1>
+              <p class="page-subheading">Automated compliance, threat assessment, and hardware uptime reporting</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" onclick="window.print()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="panel-title">Generate Intelligence Shift Summary</h2>
+                <span class="panel-subtitle">Select parameters to compile automated forensic report</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="report-filter-form">
+                <div class="form-group">
+                  <label for="reportTypeSelect">Report Template:</label>
+                  <select id="reportTypeSelect" class="soc-select">
+                    <option value="daily">24-Hour Tactical Border Security Brief</option>
+                    <option value="incursion">Escalated Incursion & Breach Log</option>
+                    <option value="hardware">CCTV Camera Health & RTSP Stream Uptime</option>
+                    <option value="ai-accuracy">AI Model Performance & False-Alarm Audit</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="reportSectorSelect">Border Sector:</label>
+                  <select id="reportSectorSelect" class="soc-select">
+                    <option value="all">All Sectors (Sector 1 to 8)</option>
+                    <option value="north">Sector 1 - North Perimeter</option>
+                    <option value="river">Sector 2 - River Delta Crossing</option>
+                    <option value="checkpoint">Sector 3 - Checkpoint Bravo</option>
+                    <option value="valley">Sector 4 - East Valley Ridge</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>&nbsp;</label>
+                  <button class="btn btn-primary" id="generateReportBtn">Generate Shift Report</button>
+                </div>
+              </div>
+
+              <!-- Generated Report Preview -->
+              <div class="generated-report-preview" id="reportPreviewArea">
+                <div class="report-doc">
+                  <div class="report-doc-header">
+                    <div class="report-crest">MINISTRY OF DEFENCE // BORDER SECURITY FORCE</div>
+                    <h2>AUTOMATED AI VIDEO ANALYTICS SHIFT DOSSIER</h2>
+                    <div class="report-meta-row">
+                      <span><strong>Document ID:</strong> BSF-ARGUS-2026-0921-A</span>
+                      <span><strong>Classification:</strong> RESTRICTED // TACTICAL</span>
+                      <span><strong>Date:</strong> 21-SEP-2026</span>
+                    </div>
+                  </div>
+                  <hr class="report-divider">
+                  <div class="report-section">
+                    <h3>1. Executive Summary</h3>
+                    <p>During the past 24 hours, the ARGUS-BORDER edge analytics platform ingested 48 continuous RTSP camera streams. A total of <strong>342 AI detection events</strong> were registered. 7 events were escalated to high/critical priority incursion alerts, of which 2 triggered Quick Reaction Team (QRT) field dispatches in Sector 2 (River Delta). Hardware uptime across existing legacy cameras maintained 97.9%.</p>
+                  </div>
+                  <div class="report-section">
+                    <h3>2. Key Threat Incident Summary</h3>
+                    <ul class="report-bullets">
+                      <li><strong>03:14 IST (CAM-02 Riverine FLIR):</strong> Night-vision thermal sensor detected 3 individuals attempting waterborne crossing under dense fog. QRT Unit 4 dispatched; interception verified within 4 minutes.</li>
+                      <li><strong>05:22 IST (CAM-05 Valley Fence):</strong> Physical fence vibration and wire cut tampering detected. Warning floodlights triggered automatically via edge relay.</li>
+                      <li><strong>14:40 IST (CAM-03 Checkpoint Bravo):</strong> Unregistered vehicle loitering near military exclusion zone. ANPR camera extracted plate digits for intelligence registry.</li>
+                    </ul>
+                  </div>
+                  <div class="report-section">
+                    <h3>3. AI Performance & Cost Advantage</h3>
+                    <p>By layering the YOLOv8-BorderNet model directly on top of legacy analog & digital CCTV cameras, the deployment avoided an estimated ₹14.5 Crore ($1.7M USD) in sensor hardware replacements while reducing perimeter patrol workload by 68%.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 8. CAMERA MANAGEMENT PAGE                     -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-camera-management" data-page-view="camera-management">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">CCTV Camera Fleet & Stream Management</h1>
+              <p class="page-subheading">Inventory of existing analog, IP, and thermal cameras converted into AI-capable sensors</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="bulkPingBtn" onclick="app.simulateCameraPing()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Ping Fleet
+              </button>
+              <button class="btn btn-primary" onclick="app.openAddCameraModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Camera Stream
+              </button>
+            </div>
+          </div>
+
+          <!-- Camera Fleet Filter Bar -->
+          <div class="filter-bar">
+            <div class="filter-bar-left">
+              <span class="filter-label">STATUS FILTER:</span>
+              <button class="filter-pill active" data-cam-filter="all">All (48)</button>
+              <button class="filter-pill pill-online" data-cam-filter="online">Online (45)</button>
+              <button class="filter-pill pill-degraded" data-cam-filter="degraded">Degraded (2)</button>
+              <button class="filter-pill pill-offline" data-cam-filter="offline">Offline (1)</button>
+            </div>
+            <div class="filter-bar-right">
+              <input type="text" id="cameraSearchInput" class="search-input" placeholder="Search by Camera ID, IP, or Sector...">
+            </div>
+          </div>
+
+          <!-- Cameras Table -->
+          <div class="panel">
+            <div class="panel-body p-0">
+              <div class="table-responsive">
+                <table class="soc-table">
+                  <thead>
+                    <tr>
+                      <th>CAMERA ID</th>
+                      <th>LOCATION & SECTOR</th>
+                      <th>SENSOR TYPE</th>
+                      <th>RTSP / IP STREAM</th>
+                      <th>STATUS</th>
+                      <th>AI PIPELINE</th>
+                      <th>LAST ACTIVE</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cameraFleetTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 9. SETTINGS PAGE                              -->
+        <!-- ============================================== -->
+        <section class="page-view" id="view-settings" data-page-view="settings">
+          <div class="page-header">
+            <div>
+              <h1 class="page-heading">Platform & Hardware Settings</h1>
+              <p class="page-subheading">Configure system integrations, dispatch radio channels, and automated countermeasures</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="savePlatformSettingsBtn">Save Platform Settings</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Automated Tactical Response Rules</h2>
+              </div>
+              <div class="panel-body">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-title">Auto-Illuminate Border Floodlights on Breach</span>
+                    <span class="setting-desc">Triggers high-intensity LED searchlights on verified human fence approach</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-title">Automated VHF Radio Patrol Broadcast</span>
+                    <span class="setting-desc">Synthesize automated voice alerts over tactical military radio channels</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-title">Animal / Wildlife Auto-Suppression</span>
+                    <span class="setting-desc">Suppress alarms when classified target is quadruped fauna (camels, wild boars)</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Video Stream Ingest & RTSP Buffering</h2>
+              </div>
+              <div class="panel-body">
+                <div class="form-group mb-4">
+                  <label for="rtspBufferSelect">RTSP Stream Ingest Buffer Size:</label>
+                  <select id="rtspBufferSelect" class="soc-select">
+                    <option value="ultra-low">Ultra-Low Latency (50ms - Best for Edge Jetson)</option>
+                    <option value="balanced" selected>Balanced Real-Time (150ms)</option>
+                    <option value="jitter">Jitter Resilient (500ms - Long Range Wi-Fi/4G)</option>
+                  </select>
+                </div>
+
+                <div class="form-group mb-4">
+                  <label for="videoRetentionSelect">Local Forensic Storage Retention:</label>
+                  <select id="videoRetentionSelect" class="soc-select">
+                    <option value="30">30 Days Ring Buffer (H.265 Encoded)</option>
+                    <option value="60" selected>60 Days (Standard Defense Protocol)</option>
+                    <option value="90">90 Days (Deep Forensic Archive)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="webhookUrlInput">Emergency Dispatch Webhook Endpoint:</label>
+                  <input type="text" id="webhookUrlInput" class="soc-input" value="https://defense-api.border.gov.in/v1/alerts/dispatch" placeholder="https://...">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODALS                                         -->
+  <!-- ============================================== -->
+
+  <!-- Modal 1: Live Camera Feed Fullscreen Inspector -->
+  <div class="modal-overlay" id="cameraInspectModal" aria-hidden="true">
+    <div class="modal-box modal-lg" role="dialog" aria-modal="true" aria-labelledby="modalCamTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="status-indicator-dot pulse"></span>
+          <h3 id="modalCamTitle">CAM-01: Sector A - North Perimeter Fence</h3>
+          <span class="badge badge-success ml-2" id="modalCamStatusBadge">ONLINE</span>
+        </div>
+        <button class="modal-close-btn" id="closeCameraModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-camera-viewport">
+          <canvas id="modalCameraCanvas" width="960" height="540"></canvas>
+          <div class="viewport-hud">
+            <span class="hud-tag">STREAM: RTSP/H.265 4K</span>
+            <span class="hud-tag">FPS: <strong id="modalCamFps">29.8</strong></span>
+            <span class="hud-tag">LATENCY: <strong>14ms</strong></span>
+            <span class="hud-tag text-neon-green">AI MODEL: YOLOv8-BorderNet</span>
+          </div>
+        </div>
+
+        <div class="modal-cam-controls-row">
+          <div class="controls-left">
+            <button class="btn btn-sm btn-secondary" id="modalToggleTripwireBtn">Toggle Geofence Tripwire</button>
+            <button class="btn btn-sm btn-secondary" id="modalToggleBoxesBtn">Toggle AI Bounding Boxes</button>
+            <button class="btn btn-sm btn-secondary" id="modalSnapshotBtn">Capture Forensic Snapshot</button>
+          </div>
+          <div class="controls-right">
+            <span class="text-muted text-sm">PTZ Controls:</span>
+            <button class="btn btn-sm btn-secondary" onclick="app.simulatePtz('left')">&larr;</button>
+            <button class="btn btn-sm btn-secondary" onclick="app.simulatePtz('up')">&uarr;</button>
+            <button class="btn btn-sm btn-secondary" onclick="app.simulatePtz('down')">&darr;</button>
+            <button class="btn btn-sm btn-secondary" onclick="app.simulatePtz('right')">&rarr;</button>
+            <button class="btn btn-sm btn-secondary" onclick="app.simulatePtz('zoom')">Zoom +</button>
+          </div>
+        </div>
+
+        <div class="modal-cam-telemetry">
+          <h4>Live Target Detections On This Stream</h4>
+          <div id="modalCamDetectionsList" class="detections-stream-box">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Alert Snapshot & Incident Triage Modal -->
+  <div class="modal-overlay" id="alertDetailModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalAlertTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="badge badge-danger" id="modalAlertSeverityBadge">CRITICAL</span>
+          <h3 id="modalAlertTitle">Alert #ALT-9042: Perimeter Fence Tampering</h3>
+        </div>
+        <button class="modal-close-btn" id="closeAlertModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-snapshot-frame">
+          <div class="sim-snapshot-art" id="modalAlertSnapshotArt">
+            <!-- Simulated forensic bounding box frame -->
+            <div class="snapshot-overlay">
+              <span class="snapshot-stamp" id="modalAlertStamp">21-SEP-2026 03:14:22 IST</span>
+              <span class="snapshot-coord" id="modalAlertCoords">GPS: 32°44'11.2"N 74°52'19.8"E</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-meta-details-grid">
+          <div class="meta-item">
+            <span class="meta-lbl">CAMERA FEED:</span>
+            <span class="meta-val" id="modalAlertCam">CAM-02 (Sector 2 - River Delta)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-lbl">THREAT TYPE:</span>
+            <span class="meta-val text-neon-red" id="modalAlertThreat">Waterborne Infiltration</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-lbl">AI CONFIDENCE:</span>
+            <span class="meta-val text-neon-green" id="modalAlertConfidence">96.8%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-lbl">CURRENT STATUS:</span>
+            <span class="meta-val" id="modalAlertStatus">New (Unacknowledged)</span>
+          </div>
+        </div>
+
+        <div class="form-group mt-3">
+          <label for="operatorActionNotes">Operator Triage Notes:</label>
+          <textarea id="operatorActionNotes" class="soc-textarea" rows="2" placeholder="Enter tactical assessment, patrol radio callsign, or justification..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalMarkFalseAlarmBtn">Mark False Alarm</button>
+        <button class="btn btn-warning" id="modalMarkInvestigatingBtn">Set Investigating</button>
+        <button class="btn btn-success" id="modalMarkResolvedBtn">Resolve Incident</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Camera RTSP Stream Modal -->
+  <div class="modal-overlay" id="addCameraModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalAddCamTitle">
+      <div class="modal-header">
+        <h3 id="modalAddCamTitle">Connect Existing CCTV Camera (RTSP / ONVIF)</h3>
+        <button class="modal-close-btn" id="closeAddCamModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Connect any legacy analog (via RTSP encoder) or IP CCTV camera without altering existing hardware wiring.</p>
+        <form id="addCameraForm" onsubmit="event.preventDefault(); app.handleSaveNewCamera();">
+          <div class="form-group mb-3">
+            <label for="newCamName">Camera Name & Code:</label>
+            <input type="text" id="newCamName" class="soc-input" placeholder="e.g. CAM-E14: Outpost Delta Watch" required>
+          </div>
+          <div class="form-group mb-3">
+            <label for="newCamSector">Border Sector:</label>
+            <select id="newCamSector" class="soc-select" required>
+              <option value="Sector 1 - North Perimeter">Sector 1 - North Perimeter Fence</option>
+              <option value="Sector 2 - River Delta">Sector 2 - River Delta Crossing</option>
+              <option value="Sector 3 - Checkpoint Bravo">Sector 3 - Checkpoint Bravo</option>
+              <option value="Sector 4 - East Valley Ridge">Sector 4 - East Valley Ridge</option>
+              <option value="Sector 5 - Southern Sand Dunes">Sector 5 - Southern Sand Dunes</option>
+            </select>
+          </div>
+          <div class="form-group mb-3">
+            <label for="newCamType">Sensor / Optical Hardware:</label>
+            <select id="newCamType" class="soc-select" required>
+              <option value="Optical 4K Ultra-HD">Optical 4K Ultra-HD (Existing Analog/IP)</option>
+              <option value="FLIR Thermal Infrared">FLIR Thermal Infrared Night-Vision</option>
+              <option value="PTZ 360 Long-Range">PTZ 360 Long-Range Optical Zoom</option>
+              <option value="Low-Light Starlight CMOS">Low-Light Starlight CMOS</option>
+            </select>
+          </div>
+          <div class="form-group mb-3">
+            <label for="newCamRtsp">RTSP Stream URL:</label>
+            <input type="text" id="newCamRtsp" class="soc-input" placeholder="rtsp://admin:pass@192.168.10.45:554/live/ch0" required>
+          </div>
+          <div class="form-group mb-3">
+            <label for="newCamModel">Assign AI Video Pipeline:</label>
+            <select id="newCamModel" class="soc-select" required>
+              <option value="YOLOv8-BorderNet">YOLOv8-BorderNet (Perimeter Infiltration)</option>
+              <option value="Thermal-FLIR-Anom">Thermal-FLIR-Anom (Heat-Signature Detection)</option>
+              <option value="Vehicle-ANPR-PlateNet">Vehicle-ANPR-PlateNet (Vehicle Classification)</option>
+              <option value="FenceVibe-AcousticAI">FenceVibe-AcousticAI (Cut-Wire Tamper)</option>
+            </select>
+          </div>
+          <div class="modal-footer px-0 pb-0">
+            <button type="button" class="btn btn-secondary" onclick="app.closeAllModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Connect Stream to AI Engine</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Center for Live Incursions -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
+
